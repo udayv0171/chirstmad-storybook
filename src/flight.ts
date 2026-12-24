@@ -1,3 +1,4 @@
+import { createRibbon } from './Ribbon'
 import { createTrail } from './goldenTrail'
 
 const crossing = 8.2
@@ -9,9 +10,13 @@ const runner = { x: 0.045, y: 0.86 }
 export function createFlight(
   canvas: HTMLCanvasElement,
   santa: HTMLImageElement,
+  group: SVGGElement,
+  clearSky: () => void,
   notify: (point: { x: number; y: number }) => void,
 ) {
   const ctx = canvas.getContext('2d')!
+  const ribbon = createRibbon(group)
+  let cleared = false
   const trail = createTrail(ctx)
   let width = 0
   let height = 0
@@ -30,6 +35,8 @@ export function createFlight(
 
   function reset() {
     previous = 0
+    ribbon.hide()
+    cleared = false
     notified = false
     ctx.clearRect(0, 0, width, height)
     trail.reset()
@@ -65,6 +72,14 @@ export function createFlight(
       y + dx * Math.sin(bank) + dy * Math.cos(bank),
       dt, Math.min(1.25, Math.max(0.72, w / 400)),
     )
+
+    // Continue the tail at the sleigh's exit velocity until it clears the frame.
+    const exit = Math.max(0, seconds - crossing) * travel * 1.38 / crossing
+    const left = ribbon.draw(x + exit, y, bank, w, seconds)
+    if (!cleared && left > width * 0.58) {
+      cleared = true
+      clearSky()
+    }
 
     if (t < 1) {
       ctx.save()

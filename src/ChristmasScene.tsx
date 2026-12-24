@@ -5,6 +5,7 @@ import { Snowfall } from './Snowfall'
 import { Delivery } from './Delivery'
 
 export function ChristmasScene({ onGiftDropReady }: FlightProps) {
+  const [clear, setClear] = useState(false)
   const [drop, setDrop] = useState<{ x: number; y: number } | null>(null)
   const [reduced, setReduced] = useState(() => matchMedia('(prefers-reduced-motion: reduce)').matches)
   useEffect(() => {
@@ -17,12 +18,12 @@ export function ChristmasScene({ onGiftDropReady }: FlightProps) {
   return (
     <main className="scene">
       <Landscape />
-      <SantaFlight onGiftDropReady={point => {
+      <SantaFlight onSkyChange={setClear} onGiftDropReady={point => {
         setDrop(current => current ?? point)
         onGiftDropReady?.(point)
       }} />
       <Snowfall />
-      <Delivery drop={drop} reduced={reduced} />
+      <Delivery clear={clear} drop={drop} reduced={reduced} />
     </main>
   )
 }

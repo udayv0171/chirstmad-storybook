@@ -1,3 +1,4 @@
+import { Greeting } from './Greeting'
 import { useLayoutEffect, useRef, useState } from 'react'
 import { gsap } from 'gsap'
 import { WishCard, newCard, type Card } from './WishCard'
@@ -5,9 +6,9 @@ import '@fontsource/caveat/latin-500.css'
 import './delivery.css'
 
 type Stage = 'waiting' | 'falling' | 'landed' | 'open' | 'card'
-type Props = { drop: { x: number; y: number } | null; reduced: boolean }
+type Props = { clear: boolean; drop: { x: number; y: number } | null; reduced: boolean }
 
-export function Delivery({ drop, reduced }: Props) {
+export function Delivery({ clear, drop, reduced }: Props) {
   const [stage, setStage] = useState<Stage>('waiting')
   const [wish, setWish] = useState('')
   const [card, setCard] = useState<Card>()
@@ -54,6 +55,7 @@ export function Delivery({ drop, reduced }: Props) {
 
   return (
     <div className={'delivery ' + stage}>
+      <Greeting visible={stage === 'landed' && (reduced || clear)} reduced={reduced} />
       <div className="brand" role="img" aria-label="Ravwolf" />
       <div className="parcel">
         <div className="shadow" ref={shadow} />

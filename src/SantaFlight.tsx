@@ -1,3 +1,4 @@
+import { Ribbon } from './Ribbon'
 import { useEffect, useEffectEvent, useRef } from 'react'
 import { gsap } from 'gsap'
 import santaUrl from '../assets/santa.png'
@@ -9,8 +10,10 @@ export type FlightProps = {
   onGiftDropReady?: (point: Point) => void
 }
 
-export function SantaFlight({ onGiftDropReady }: FlightProps) {
+export function SantaFlight({ onGiftDropReady, onSkyChange }: FlightProps & { onSkyChange: (clear: boolean) => void }) {
   const ref = useRef<HTMLCanvasElement>(null)
+  const group = useRef<SVGGElement>(null)
+  const sky = useEffectEvent(onSkyChange)
   const notify = useEffectEvent((point: Point) => onGiftDropReady?.(point))
 
   useEffect(() => {
@@ -22,12 +25,13 @@ export function SantaFlight({ onGiftDropReady }: FlightProps) {
     let disposed = false
     let ready = false
     let timeline: gsap.core.Timeline | undefined
-    const flight = createFlight(canvas, santa, notify)
+    const flight = createFlight(canvas, santa, group.current!, () => sky(true), notify)
 
     function start(delay = 2) {
       timeline?.kill()
       flight.reset()
       if (!ready || motion.matches) return
+      sky(false)
       const clock = { seconds: 0 }
       timeline = gsap.timeline({ paused: document.hidden })
         .to(clock, {
@@ -76,5 +80,5 @@ export function SantaFlight({ onGiftDropReady }: FlightProps) {
     }
   }, [])
 
-  return <canvas ref={ref} aria-hidden="true" />
+  return <><Ribbon group={group} /><canvas ref={ref} aria-hidden="true" /></>
 }

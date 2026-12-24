@@ -1,0 +1,53 @@
+@font-face {
+  font-family: 'Birds of Paradise';
+  src: url('../assets/Birds of Paradise ∏ PERSONAL USE ONLY.ttf') format('truetype');
+  font-weight: 400;
+}
+
+.greeting {
+  position: absolute;
+  top: 23%;
+  left: 50%;
+  translate: -50% -50%;
+  width: max-content;
+  text-align: center;
+  pointer-events: none;
+  opacity: 0;
+  color: #e5c58a;
+  text-shadow: 0 2px 6px #07132199;
+}
+.greeting h2 {
+  font: 400 clamp(28px, min(7.5vw, 13vh), 124px)/1.15 'Birds of Paradise', cursive;
+  font-synthesis: none;
+  color: #fff1d6;
+  padding: .35em .22em;
+  margin: -.35em -.22em;
+  mask-image: linear-gradient(90deg, black calc(var(--ink, 116%) - 16%), transparent var(--ink, 116%));
+}
+.greeting p {
+  margin: clamp(8px, 2vh, 16px) 0 0;
+  font: 500 clamp(11px, 1.1vw, 16px)/1.2 system-ui, sans-serif;
+  letter-spacing: .3em;
+  padding-left: .3em;
+}
+.greeting i {
+  position: absolute;
+  width: 12px;
+  height: 16px;
+  background: currentColor;
+  clip-path: polygon(50% 0, 60% 42%, 100% 50%, 60% 58%, 50% 100%, 40% 58%, 0 50%, 40% 42%);
+  opacity: 0;
+}
+.greeting i:nth-of-type(1) { left: 1%; top: 10%; }
+.greeting i:nth-of-type(2) { left: 22%; top: 78%; }
+.greeting i:nth-of-type(3) { left: 62%; top: -8%; }
+.greeting i:nth-of-type(4) { right: 1%; top: 67%; }
+@media (max-aspect-ratio: 1/1) {
+  .greeting { top: 24%; }
+  .greeting h2 { font-size: clamp(30px, 11vw, 100px); }
+}
+@media (min-aspect-ratio: 19/10) {
+  .greeting { top: 19%; }
+  .greeting h2 { font-size: min(6vw, 12vh, 124px); }
+  .greeting p { margin-top: 8px; }
+}
