@@ -48,6 +48,7 @@ export function SantaFlight({ onGiftDropReady }: FlightProps) {
     }
 
     function replay(event: KeyboardEvent) {
+      if (event.target instanceof HTMLTextAreaElement) return
       if (event.key.toLowerCase() === 'r' && !event.repeat &&
           !event.metaKey && !event.ctrlKey && !event.altKey) start(0)
     }
