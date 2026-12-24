@@ -1,4 +1,4 @@
-import monogram from '../assets/monogram.png'
+import combomark from '../assets/ravwolf_combomark.png'
 import { useEffect, useRef, useState } from 'react'
 
 export type Card = { number: number; date: string; wish: string }
@@ -133,14 +133,10 @@ function draw(canvas: HTMLCanvasElement, card: Card, logo: HTMLImageElement) {
   c.fillStyle = pine
   c.font = 'italic 21px Georgia, serif'
   c.fillText(card.date, 56, 103)
-  const mark = document.createElement('canvas')
-  mark.width = mark.height = 300
-  const ink = mark.getContext('2d')!
-  ink.drawImage(logo, 0, 0, 300, 300)
-  ink.globalCompositeOperation = 'source-in'
-  ink.fillStyle = pine
-  ink.fillRect(0, 0, 300, 300)
-  c.drawImage(mark, 340, 36, 100, 100)
+  const logoHeight = 156 * logo.naturalHeight / logo.naturalWidth
+  c.fillStyle = pine
+  c.fillRect(297, 63, 186, 46)
+  c.drawImage(logo, 312, 86 - logoHeight / 2, 156, logoHeight)
   stamp(c, card.date)
 
   let size = 41
@@ -174,7 +170,7 @@ export function WishCard({ card, again }: { card: Card; again: () => void }) {
   useEffect(() => {
     let active = true
     const logo = new Image()
-    logo.src = monogram
+    logo.src = combomark
     Promise.all([logo.decode(), document.fonts.load('500 41px Caveat').catch(() => [])]).then(() => {
       if (!active) return
       draw(ref.current!, card, logo)
